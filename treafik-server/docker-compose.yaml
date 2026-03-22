@@ -15,13 +15,13 @@ services:
       - ./monitoring/logs:/var/log/traefik
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.dashboard.rule=Host(`traefik.inditech.art`) || Host(`www.traefik.inditech.art`)"
+      - "traefik.http.routers.dashboard.rule=Host(`traefik.dataprep.inditech.art`) || Host(`www.traefik.dataprep.inditech.art`)"
       - "traefik.http.routers.dashboard.entrypoints=websecure"
       - "traefik.http.routers.dashboard.service=api@internal"
       - "traefik.http.routers.dashboard.tls=true"
       - "traefik.http.routers.dashboard.tls.certresolver=cloudflare"
-      - "traefik.http.routers.dashboard.tls.domains[0].main=inditech.art"
-      - "traefik.http.routers.dashboard.tls.domains[0].sans=*.inditech.art"
+      - "traefik.http.routers.dashboard.tls.domains[0].main=dataprep.inditech.art"
+      - "traefik.http.routers.dashboard.tls.domains[0].sans=*.dataprep.inditech.art"
       - "traefik.http.middlewares.dashboard-auth.basicauth.users=admin:$$apr1$$aBF.LjGz$$F0ZwAFOlz/vHhk8T38X.q."
       - "traefik.http.routers.dashboard.middlewares=dashboard-auth"
       - "traefik.http.routers.dashboard.middlewares=redirect-www"
@@ -39,4 +39,3 @@ networks:
   traefik-network:
     name: traefik-network
     driver: bridge
-    # external: true
