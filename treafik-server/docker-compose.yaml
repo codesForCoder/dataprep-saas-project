@@ -1,0 +1,42 @@
+# docker-compose.yml
+services:
+  traefik:
+    image: traefik:v3.6
+    container_name: traefik
+    env_file:
+      - ./config/.env
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./config/traefik.yaml:/etc/traefik/traefik.yaml:ro
+      - ./data/certs:/var/traefik/certs:rw
+      - ./monitoring/logs:/var/log/traefik
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.dashboard.rule=Host(`traefik.inditech.art`) || Host(`www.traefik.inditech.art`)"
+      - "traefik.http.routers.dashboard.entrypoints=websecure"
+      - "traefik.http.routers.dashboard.service=api@internal"
+      - "traefik.http.routers.dashboard.tls=true"
+      - "traefik.http.routers.dashboard.tls.certresolver=cloudflare"
+      - "traefik.http.routers.dashboard.tls.domains[0].main=inditech.art"
+      - "traefik.http.routers.dashboard.tls.domains[0].sans=*.inditech.art"
+      - "traefik.http.middlewares.dashboard-auth.basicauth.users=admin:$$apr1$$aBF.LjGz$$F0ZwAFOlz/vHhk8T38X.q."
+      - "traefik.http.routers.dashboard.middlewares=dashboard-auth"
+      - "traefik.http.routers.dashboard.middlewares=redirect-www"
+
+      # middleware definition
+      - "traefik.http.middlewares.redirect-www.redirectregex.regex=^https?://www\\.(.*)"
+      - "traefik.http.middlewares.redirect-www.redirectregex.replacement=https://$1"
+      - "traefik.http.middlewares.redirect-www.redirectregex.permanent=true"
+
+    networks:
+      - traefik-network
+    restart: unless-stopped
+
+networks:
+  traefik-network:
+    name: traefik-network
+    driver: bridge
+    # external: true

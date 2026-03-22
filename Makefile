@@ -1,0 +1,19 @@
+start:
+	rm -rf ./treafik-server/data/certs/cloudflare-acme.json
+	docker compose -f treafik-server/docker-compose.yaml up -d
+	docker compose -f treafik-server/monitoring/docker-compose.yaml up -d
+	docker compose -f keykloak-server/docker-compose.yaml up -d
+
+stop:
+	docker compose -f treafik-server/docker-compose.yaml down
+	docker compose -f treafik-server/monitoring/docker-compose.yaml down
+	docker compose -f keykloak-server/docker-compose.yaml down
+
+logs-tail:
+	docker compose -f treafik-server/docker-compose.yaml logs -f
+
+logs-tail-monitoring:
+	docker compose -f treafik-server/monitoring/docker-compose.yaml logs -f
+
+logs-tail-keykloak:
+	docker compose -f keykloak-server/docker-compose.yaml logs -f
