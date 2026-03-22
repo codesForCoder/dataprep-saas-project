@@ -5,9 +5,9 @@ start:
 	docker compose -f keykloak-server/docker-compose.yaml up -d
 
 stop:
-	docker compose -f treafik-server/docker-compose.yaml down
 	docker compose -f treafik-server/monitoring/docker-compose.yaml down
 	docker compose -f keykloak-server/docker-compose.yaml down
+	docker compose -f treafik-server/docker-compose.yaml down
 
 logs-tail:
 	docker compose -f treafik-server/docker-compose.yaml logs -f
