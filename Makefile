@@ -35,4 +35,5 @@ logs-tail-keykloak:
 logs-tail-gateway-backend:
 	docker compose -f docker-compose.yaml logs -f
 
+#https://tenant1.dataprep1.inditech.art/auth/login
 
