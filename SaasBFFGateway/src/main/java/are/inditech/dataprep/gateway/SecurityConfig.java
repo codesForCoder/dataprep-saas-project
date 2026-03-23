@@ -30,4 +30,23 @@ public class SecurityConfig {
 
         return http.build();
     }
+
+    @Bean
+    public WebClientCustomizer webClientCustomizer() {
+        return builder -> builder.clientConnector(
+                new ReactorClientHttpConnector(
+                        HttpClient.create().secure(t ->
+                                {
+                                    try {
+                                        t.sslContext(SslContextBuilder.forClient()
+                                                .trustManager(InsecureTrustManagerFactory.INSTANCE).build()
+                                        );
+                                    } catch (SSLException e) {
+                                        throw new RuntimeException(e);
+                                    }
+                                }
+                        )
+                )
+        );
+    }
 }

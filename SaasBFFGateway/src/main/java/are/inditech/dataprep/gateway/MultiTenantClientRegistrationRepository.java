@@ -29,9 +29,7 @@ public class MultiTenantClientRegistrationRepository
 
             TenantConfig config = configService.get(tenant);
 
-            //String base = "https://keycloak.dataprep.inditech.art/realms/" + tenant;
-            String base = "http://keycloak:8080/realms/" + tenant;
-//            String issuer = "http://keycloak:8080/realms/" + tenant;
+            String base = "https://keycloak.dataprep.inditech.art/realms/" + tenant;
             return Mono.just(
                     ClientRegistration.withRegistrationId("keycloak")
                             .clientId("dataprep-client")
@@ -46,7 +44,6 @@ public class MultiTenantClientRegistrationRepository
                             .userInfoUri(base + "/protocol/openid-connect/userinfo")
                             .jwkSetUri(base + "/protocol/openid-connect/certs")
                             .userNameAttributeName("preferred_username")
-//                            .issuerUri(issuer)
                             .build()
             );
         });
