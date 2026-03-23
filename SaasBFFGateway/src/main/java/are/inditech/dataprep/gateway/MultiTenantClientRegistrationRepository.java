@@ -29,7 +29,7 @@ public class MultiTenantClientRegistrationRepository
 
             TenantConfig config = configService.get(tenant);
 
-            String base = "https://keycloak.dataprep.inditech.art/realms/" + tenant;
+            String base = "https://keycloak.dataprep1.inditech.art/realms/" + tenant;
             return Mono.just(
                     ClientRegistration.withRegistrationId("keycloak")
                             .clientId("dataprep-client")

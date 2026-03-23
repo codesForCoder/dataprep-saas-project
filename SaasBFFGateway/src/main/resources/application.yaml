@@ -27,4 +27,4 @@ server:
 
         provider:
           keycloak:
-            issuer-uri: https://keycloak.dataprep.inditech.art/realms/master
+            issuer-uri: https://keycloak.dataprep1.inditech.art/realms/master

@@ -32,11 +32,9 @@ services:
       KC_DB_PASSWORD: keycloak
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
       KC_BOOTSTRAP_ADMIN_PASSWORD: admin123
-      # KC_HOSTNAME: https://keycloak.dataprep.inditech.art
-      KC_HOSTNAME: keycloak.dataprep.inditech.art   # ✅ FIXED
-      KC_PROXY: edge                                 # ✅ ADD THIS
-      # KC_HOSTNAME_STRICT: "true"
-      KC_HOSTNAME_STRICT: "false"
+      KC_HOSTNAME: keycloak.dataprep1.inditech.art
+      KC_PROXY: edge
+      KC_HOSTNAME_STRICT: "true"
       KC_PROXY_HEADERS: xforwarded
       KC_HTTP_ENABLED: "true"
       KC_HEALTH_ENABLED: "true"
@@ -46,12 +44,12 @@ services:
         condition: service_healthy
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.keycloak.rule=Host(`keycloak.dataprep.inditech.art`) || Host(`www.keycloak.dataprep.inditech.art`)"
+      - "traefik.http.routers.keycloak.rule=Host(`keycloak.dataprep1.inditech.art`) || Host(`www.keycloak.dataprep1.inditech.art`)"
       - "traefik.http.routers.keycloak.entrypoints=websecure"
       - "traefik.http.routers.keycloak.tls=true"
       - "traefik.http.routers.keycloak.tls.certresolver=cloudflare"
-      - "traefik.http.routers.keycloak.tls.domains[0].main=dataprep.inditech.art"
-      - "traefik.http.routers.keycloak.tls.domains[0].sans=*.dataprep.inditech.art"
+      - "traefik.http.routers.keycloak.tls.domains[0].main=dataprep1.inditech.art"
+      - "traefik.http.routers.keycloak.tls.domains[0].sans=*.dataprep1.inditech.art"
       - "traefik.http.routers.keycloak.service=keycloak"
       - "traefik.http.services.keycloak.loadbalancer.server.port=8080"
       - "traefik.http.routers.keycloak.middlewares=redirect-www"
