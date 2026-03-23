@@ -5,7 +5,7 @@ services:
     build: ./SaasBFFGateway
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.gateway.rule=Host(`tenant1.dataprep1.inditech.art`) && (PathPrefix(`/api`) || PathPrefix(`/auth`) || PathPrefix(`/oauth2`) || PathPrefix(`/login`))"
+      - "traefik.http.routers.gateway.rule=Host(`tenant1.dataprep1.inditech.art`) && PathPrefix(`/api`) || Host(`tenant1.dataprep1.inditech.art`) && PathPrefix(`/auth`) || Host(`tenant1.dataprep1.inditech.art`) && PathPrefix(`/oauth2`) || Host(`tenant1.dataprep1.inditech.art`) && PathPrefix(`/login`)"
       - "traefik.http.routers.gateway.entrypoints=websecure"
       - "traefik.http.routers.gateway.tls=true"
       - "traefik.http.routers.gateway.tls.certresolver=cloudflare"
