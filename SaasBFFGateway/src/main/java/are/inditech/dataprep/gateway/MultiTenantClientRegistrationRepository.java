@@ -29,8 +29,8 @@ public class MultiTenantClientRegistrationRepository
 
             TenantConfig config = configService.get(tenant);
 
-            String base = "https://keycloak.dataprep.inditech.art/realms/" + tenant;
-
+            //String base = "https://keycloak.dataprep.inditech.art/realms/" + tenant;
+            String issuer = "http://keycloak:8080/realms/" + tenant;
             return Mono.just(
                     ClientRegistration.withRegistrationId("keycloak")
                             .clientId("dataprep-client")
@@ -40,12 +40,12 @@ public class MultiTenantClientRegistrationRepository
                             .scope("openid", "profile", "email")
 
                             // 🔥 REQUIRED for dynamic client
-                            .authorizationUri(base + "/protocol/openid-connect/auth")
-                            .tokenUri(base + "/protocol/openid-connect/token")
-                            .userInfoUri(base + "/protocol/openid-connect/userinfo")
-                            .jwkSetUri(base + "/protocol/openid-connect/certs")
-
-                            .userNameAttributeName("preferred_username")
+//                            .authorizationUri(base + "/protocol/openid-connect/auth")
+//                            .tokenUri(base + "/protocol/openid-connect/token")
+//                            .userInfoUri(base + "/protocol/openid-connect/userinfo")
+//                            .jwkSetUri(base + "/protocol/openid-connect/certs")
+//                            .userNameAttributeName("preferred_username")
+                            .issuerUri(issuer)
                             .build()
             );
         });
