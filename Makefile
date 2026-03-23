@@ -1,5 +1,17 @@
-start:
+start-fresh:
 	rm -rf ./treafik-server/data/certs/cloudflare-acme.json
+	docker compose -f treafik-server/docker-compose.yaml up -d
+	docker compose -f treafik-server/monitoring/docker-compose.yaml up -d
+	docker compose -f keykloak-server/docker-compose.yaml up -d
+	docker compose -f docker-compose.yaml up -d --build gateway --build backend
+
+start-quick:
+	docker compose -f treafik-server/docker-compose.yaml up -d
+	docker compose -f treafik-server/monitoring/docker-compose.yaml up -d
+	docker compose -f keykloak-server/docker-compose.yaml up -d
+	docker compose -f docker-compose.yaml up -d
+
+start-build:
 	docker compose -f treafik-server/docker-compose.yaml up -d
 	docker compose -f treafik-server/monitoring/docker-compose.yaml up -d
 	docker compose -f keykloak-server/docker-compose.yaml up -d
