@@ -13,7 +13,7 @@ public class DemoController {
     @GetMapping("/hello")
     public Map<String, String> hello(Authentication auth) {
         return Map.of(
-                "user", auth.getName(),
+                // "user", auth.getName(),
                 "message", "Hello from backend"
         );
     }

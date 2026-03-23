@@ -15,16 +15,16 @@ server:
           filters:
             - StripPrefix=1
 
-  security:
-    oauth2:
-      client:
-        registration:
-          keycloak:
-            client-id: dataprep-client
-            authorization-grant-type: authorization_code
-            redirect-uri: "{baseUrl}/login/oauth2/code/keycloak"
-            scope: openid,profile,email
+  # security:
+  #   oauth2:
+  #     client:
+  #       registration:
+  #         keycloak:
+  #           client-id: dataprep-client
+  #           authorization-grant-type: authorization_code
+  #           redirect-uri: "{baseUrl}/login/oauth2/code/keycloak"
+  #           scope: openid,profile,email
 
-        provider:
-          keycloak:
-            issuer-uri: https://keycloak.dataprep1.inditech.art/realms/master
+  #       provider:
+  #         keycloak:
+  #           issuer-uri: https://keycloak.dataprep1.inditech.art/realms/master
