@@ -3,7 +3,7 @@ start:
 	docker compose -f treafik-server/docker-compose.yaml up -d
 	docker compose -f treafik-server/monitoring/docker-compose.yaml up -d
 	docker compose -f keykloak-server/docker-compose.yaml up -d
-	docker compose -f docker-compose.yaml --build
+	docker compose -f docker-compose.yaml up -d --build gateway --build backend
 
 stop:
 	docker compose -f treafik-server/monitoring/docker-compose.yaml down
