@@ -1,0 +1,34 @@
+version: "3.9"
+
+services:
+
+  traefik:
+    image: traefik:v3.0
+    command:
+      - "--api.insecure=true"
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--entrypoints.web.address=:80"
+    ports:
+      - "80:80"
+      - "8088:8080"
+    volumes:
+      - //var/run/docker.sock:/var/run/docker.sock:ro
+
+  gateway:
+    build: ../SaasBFFGateway
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.gateway.rule=HostRegexp(`{localtenant:[a-z0-9-]+}.localhost`) && PathPrefix(`/api`,`/auth`,`/oauth2`,`/login`)"
+      - "traefik.http.services.gateway.loadbalancer.server.port=8080"
+
+  backend:
+    build: ../SaasBackend
+    expose:
+      - "8081"
+  # react:
+  #   build: ./react
+  #   labels:
+  #     - "traefik.enable=true"
+  #     - "traefik.http.routers.react.rule=HostRegexp(`{localtenant:[a-z0-9-]+}.localhost`)"
+  #     - "traefik.http.services.react.loadbalancer.server.port=80"

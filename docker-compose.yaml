@@ -1,0 +1,33 @@
+---
+services:
+
+  gateway:
+    build: ./SaasBFFGateway
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.gateway.rule=Host(`{tenant:[a-z0-9-]+}.dataprep.inditech.art`) || Host(`www.{tenant:[a-z0-9-]+}.dataprep.inditech.art`)  && PathPrefix(`/api`,`/auth`,`/oauth2`,`/login`)"
+      - "traefik.http.routers.gateway.entrypoints=websecure" #,web
+      - "traefik.http.routers.gateway.tls=true"
+      - "traefik.http.routers.gateway.tls.certresolver=cloudflare"
+      - "traefik.http.routers.gateway.tls.domains[0].main=dataprep.inditech.art"
+      - "traefik.http.routers.gateway.tls.domains[0].sans=*.dataprep.inditech.art"
+      - "traefik.http.routers.gateway.service=gateway"
+      - "traefik.http.services.gateway.loadbalancer.server.port=8080"
+      - "traefik.http.routers.gateway.middlewares=redirect-www"
+    networks:
+      - traefik-network
+    restart: unless-stopped
+
+  backend:
+    build: ./SaasBackend
+    expose:
+      - "8081"
+    labels:
+      - "traefik.enable=false"
+    networks:
+      - traefik-network
+    restart: unless-stopped
+
+networks:
+  traefik-network:
+    external: true

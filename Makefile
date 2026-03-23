@@ -3,10 +3,12 @@ start:
 	docker compose -f treafik-server/docker-compose.yaml up -d
 	docker compose -f treafik-server/monitoring/docker-compose.yaml up -d
 	docker compose -f keykloak-server/docker-compose.yaml up -d
+	docker compose -f docker-compose.yaml --build
 
 stop:
 	docker compose -f treafik-server/monitoring/docker-compose.yaml down
 	docker compose -f keykloak-server/docker-compose.yaml down
+	docker compose -f docker-compose.yaml down
 	docker compose -f treafik-server/docker-compose.yaml down
 
 logs-tail:
@@ -17,3 +19,8 @@ logs-tail-monitoring:
 
 logs-tail-keykloak:
 	docker compose -f keykloak-server/docker-compose.yaml logs -f
+
+logs-tail-gateway-backend:
+	docker compose -f docker-compose.yaml logs -f
+
+
