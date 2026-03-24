@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: SaasBFFGateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: backend
+              uri: http://localhost:8081
+              predicates:
+                - Path=/api/**
+              filters:
+                - StripPrefix=1
+
+    security:
+      oauth2:
+        client:
+          registration:
+            keycloak:
+              client-id: localhost
+              authorization-grant-type: authorization_code
+              redirect-uri: "{baseUrl}/login/oauth2/code/keycloak"
+              scope: openid,profile,email
+
+          provider:
+            keycloak:
+              issuer-uri: http://localhost:8082/realms/master
+
+server:
+  port: 8080
+  forward-headers-strategy: framework
+
+keycloak:
+  base-url: http://localhost:8082/realms/
+  client-id: localhost
