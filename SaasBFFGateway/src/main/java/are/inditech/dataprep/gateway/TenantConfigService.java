@@ -12,8 +12,8 @@ public class TenantConfigService {
             "default", new TenantConfig("default", "default"),
             "tenant2", new TenantConfig("tenant2", "2L8cScVX5cOwL4nDgvX6HMiGzWyLqo4O"),
             "localtenant2", new TenantConfig("localtenant2", "9CpqBUshpDyXZokGN6bkKr3Yhvoqnov0"),
-            "localtenant1", new TenantConfig("localtenant1", "Iqszn8bfiSgJd7srgaJbvsWGhKaVXs9N")
-
+            "localtenant1", new TenantConfig("localtenant1", "Iqszn8bfiSgJd7srgaJbvsWGhKaVXs9N"),
+            "localhost" ,new TenantConfig("localhost", "4cBSABH2TJ8M0fzsrpEbIU9ZMW3Ue1oo")
 
     );
 

@@ -20,10 +20,10 @@ public class SecurityConfig {
     @Bean
     public SecurityWebFilterChain springSecurityFilterChain(ServerHttpSecurity http) {
         http
-                .csrf(csrf -> csrf.disable())
+                .csrf(ServerHttpSecurity.CsrfSpec::disable)
                 .authorizeExchange(exchanges -> exchanges
                         .pathMatchers("/", "/auth/**").permitAll()
-                        .pathMatchers("/api/**").permitAll()
+                        .pathMatchers("/api/**").authenticated()
                         .anyExchange().permitAll()
                 )
                 .oauth2Login(oauth -> {});

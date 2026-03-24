@@ -1,19 +1,21 @@
 spring:
   application:
     name: SaasBFFGateway
-
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: backend
+              uri: http://localhost:8081
+              predicates:
+                - Path=/api/**
+              filters:
+                - StripPrefix=1
 server:
   port: 8080
   forward-headers-strategy: framework
-  cloud:
-    gateway:
-      routes:
-        - id: backend
-          uri: http://backend:8081
-          predicates:
-            - Path=/api/**
-          filters:
-            - StripPrefix=1
+
 
   # security:
   #   oauth2:
@@ -28,3 +30,7 @@ server:
   #       provider:
   #         keycloak:
   #           issuer-uri: https://keycloak.dataprep1.inditech.art/realms/master
+
+keycloak:
+  base-url: https://keycloak.dataprep1.inditech.art/realms/
+  client-id: dataprep-client

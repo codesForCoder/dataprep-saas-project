@@ -1,5 +1,6 @@
 package are.inditech.dataprep.gateway;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.oauth2.client.registration.ClientRegistration;
 import org.springframework.security.oauth2.client.registration.ReactiveClientRegistrationRepository;
 import org.springframework.security.oauth2.core.AuthorizationGrantType;
@@ -12,6 +13,13 @@ public class MultiTenantClientRegistrationRepository
 
     private final TenantResolver tenantResolver;
     private final TenantConfigService configService;
+
+    @Value("${keycloak.base-url}")
+    private String keycloakBaseUrl;
+
+    @Value("${keycloak.client-id}")
+    private String keycloakClientId;
+
 
     public MultiTenantClientRegistrationRepository(
             TenantResolver tenantResolver,
@@ -29,10 +37,12 @@ public class MultiTenantClientRegistrationRepository
 
             TenantConfig config = configService.get(tenant);
 
-            String base = "https://keycloak.dataprep1.inditech.art/realms/" + tenant;
+
+            String base = keycloakBaseUrl + tenant;
+
             return Mono.just(
                     ClientRegistration.withRegistrationId("keycloak")
-                            .clientId("dataprep-client")
+                            .clientId(keycloakClientId)
                             .clientSecret(config.clientSecret())
                             .authorizationGrantType(AuthorizationGrantType.AUTHORIZATION_CODE)
                             .redirectUri("{baseUrl}/login/oauth2/code/keycloak")
