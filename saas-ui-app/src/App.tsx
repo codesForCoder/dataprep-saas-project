@@ -1,3 +1,4 @@
+import axios from 'axios'
 import { useState, useEffect } from 'react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './components/ui/card'
 import { Button } from './components/ui/button'
@@ -5,6 +6,9 @@ import { Button } from './components/ui/button'
 function App() {
   const [count, setCount] = useState(0)
   const [isDark, setIsDark] = useState(true) // Default to dark since HTML has dark class
+  const [helloResponse, setHelloResponse] = useState<string>('')
+  const [helloError, setHelloError] = useState<string>('')
+  const [isLoadingHello, setIsLoadingHello] = useState(false)
 
   useEffect(() => {
     // Check current theme on mount
@@ -20,6 +24,25 @@ function App() {
       document.documentElement.classList.add('dark')
     } else {
       document.documentElement.classList.remove('dark')
+    }
+  }
+
+  const fetchHello = async () => {
+    setIsLoadingHello(true)
+    setHelloError('')
+
+    try {
+      const response = await axios.get('/api/hello')
+      setHelloResponse(JSON.stringify(response.data, null, 2))
+    } catch (error) {
+      setHelloResponse('')
+      if (axios.isAxiosError(error)) {
+        setHelloError(error.message)
+      } else {
+        setHelloError('Failed to fetch response.')
+      }
+    } finally {
+      setIsLoadingHello(false)
     }
   }
 
@@ -50,6 +73,14 @@ function App() {
         <Button variant="outline" className="w-full" onClick={() => setCount(count + 1)}>
           Count is {count}
         </Button>
+
+        <Button variant="outline" className="w-full" onClick={fetchHello} disabled={isLoadingHello}>
+          {isLoadingHello ? 'Loading...' : 'Fetch Hello'}
+        </Button>
+
+        <div className="min-h-16 w-full rounded-md border border-border bg-card p-4 text-sm whitespace-pre-wrap">
+          {helloError || helloResponse || 'API response will appear here.'}
+        </div>
       </div>
     </div>
   )
