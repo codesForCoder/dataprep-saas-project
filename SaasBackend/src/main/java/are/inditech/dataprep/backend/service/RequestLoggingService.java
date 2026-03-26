@@ -1,7 +1,6 @@
 package are.inditech.dataprep.backend.service;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
@@ -10,9 +9,9 @@ import java.time.LocalDateTime;
 import java.util.Map;
 
 @Service
+@Slf4j
 public class RequestLoggingService {
-    
-    private static final Logger logger = LoggerFactory.getLogger(RequestLoggingService.class);
+
     
     public void logRequest(String endpoint, String method, String user, Map<String, String> headers) {
         HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes()).getRequest();
@@ -21,7 +20,7 @@ public class RequestLoggingService {
         String userAgent = headers.getOrDefault("user-agent", "Unknown");
         String timestamp = LocalDateTime.now().toString();
         
-        logger.info("REQUEST: {} {} | User: {} | IP: {} | UA: {}", 
+        log.info("REQUEST: {} {} | User: {} | IP: {} | UA: {}",
                    method, endpoint, 
                    user != null ? user : "Anonymous", 
                    clientIp, 
