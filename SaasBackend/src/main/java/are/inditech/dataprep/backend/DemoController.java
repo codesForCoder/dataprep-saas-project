@@ -2,6 +2,7 @@ package are.inditech.dataprep.backend;
 
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -10,10 +11,16 @@ import java.util.Map;
 public class DemoController {
 
     @GetMapping("/hello")
-    public Map<String, String> hello(Authentication auth) {
+    public Map<String, Object> hello(Authentication auth) {
+        String token = null;
+        if (auth instanceof JwtAuthenticationToken jwtAuthenticationToken) {
+            token = jwtAuthenticationToken.getToken().getTokenValue();
+        }
+
         return Map.of(
-                "user", auth!=null? auth.getName() : "None",
-                "message", "Hello from backend"
+                "user", auth != null ? auth.getName() : "None",
+                "message", "Hello from backend",
+                "token", token != null ? token : ""
         );
     }
 

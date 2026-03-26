@@ -37,6 +37,10 @@ function App() {
     } catch (error) {
       setHelloResponse('')
       if (axios.isAxiosError(error)) {
+        if (error.response?.status === 401) {
+          window.location.href = '/auth/login'
+          return
+        }
         setHelloError(error.message)
       } else {
         setHelloError('Failed to fetch response.')
@@ -44,6 +48,10 @@ function App() {
     } finally {
       setIsLoadingHello(false)
     }
+  }
+
+  const logout = () => {
+    window.location.href = '/auth/logout'
   }
 
   return (
@@ -78,7 +86,11 @@ function App() {
           {isLoadingHello ? 'Loading...' : 'Fetch Hello'}
         </Button>
 
-        <div className="min-h-16 w-full rounded-md border border-border bg-card p-4 text-sm whitespace-pre-wrap">
+        <Button variant="outline" className="w-full" onClick={logout}>
+          Logout
+        </Button>
+
+        <div className="min-h-16 w-full rounded-md border border-border bg-card p-4 text-sm whitespace-pre-wrap break-all">
           {helloError || helloResponse || 'API response will appear here.'}
         </div>
       </div>

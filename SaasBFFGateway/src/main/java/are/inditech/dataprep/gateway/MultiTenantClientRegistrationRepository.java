@@ -7,6 +7,8 @@ import org.springframework.security.oauth2.core.AuthorizationGrantType;
 import org.springframework.stereotype.Component;
 import reactor.core.publisher.Mono;
 
+import java.util.Map;
+
 @Component
 public class MultiTenantClientRegistrationRepository
         implements ReactiveClientRegistrationRepository {
@@ -53,6 +55,10 @@ public class MultiTenantClientRegistrationRepository
                             .tokenUri(base + "/protocol/openid-connect/token")
                             .userInfoUri(base + "/protocol/openid-connect/userinfo")
                             .jwkSetUri(base + "/protocol/openid-connect/certs")
+                            .issuerUri(base)
+                            .providerConfigurationMetadata(Map.of(
+                                    "end_session_endpoint", base + "/protocol/openid-connect/logout"
+                            ))
                             .userNameAttributeName("preferred_username")
                             .build()
             );
